@@ -1,0 +1,22 @@
+stages:
+  ingest:
+    cmd: python -m src.ingest
+    deps: [src/ingest.py, src/config.py]
+    params: [seed, data.n_samples, data.n_features]
+    outs: [data/raw/dataset.csv]
+  prepare:
+    cmd: python -m src.prepare
+    deps: [src/prepare.py, src/config.py, data/raw/dataset.csv]
+    params: [seed, data.test_size]
+    outs: [data/processed]
+  train:
+    cmd: python -m src.train
+    deps: [src/train.py, src/config.py, data/processed]
+    params: [seed, model]
+    outs: [models/model.joblib]
+  evaluate:
+    cmd: python -m src.evaluate
+    deps: [src/evaluate.py, data/processed, models/model.joblib]
+    metrics:
+      - reports/metrics.json:
+          cache: false

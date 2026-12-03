@@ -1,0 +1,4 @@
+# Un projet peut durcir les seuils de la plateforme, jamais les assouplir.
+risk_level: standard   # standard | eleve
+owner: "@__ORG__/__PROJECT_NAME__-owners"
+thresholds: {}
